@@ -1,119 +1,107 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velocy - Compare les parfums au millilitre</title>
-<meta name="description" content="Velocy compare les parfums au prix au millilitre : échantillons, miniatures et grands flacons.">
+<meta name="description" content="Compare le prix des parfums au millilitre, échantillons contre grands flacons.">
 <style>
-:root{--bg:#0f0b1a;--card:#1a1430;--card2:#241b42;--txt:#f4f0ff;--mut:#a79cc8;--a:#ff5fa2;--b:#7c5cff;--ok:#3ddc97}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 20% 0%,#2a1a55 0,var(--bg) 45%);color:var(--txt);line-height:1.5;min-height:100vh}
-header{padding:48px 20px 24px;text-align:center}
-.logo{font-size:2.6rem;font-weight:800;letter-spacing:-1px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{color:var(--mut);max-width:520px;margin:10px auto 0}
-main{max-width:760px;margin:0 auto;padding:0 16px 40px}
-section{background:var(--card);border:1px solid #2f2555;border-radius:18px;padding:22px;margin-top:20px}
-h2{font-size:1.25rem;margin-bottom:6px}
-.sub{color:var(--mut);font-size:.92rem;margin-bottom:14px}
-form,.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a2f66;background:var(--card2);color:var(--txt);font-size:1rem}
-input:focus{outline:2px solid var(--b)}
-.full{grid-column:1/-1}
-button{padding:12px 16px;border:0;border-radius:10px;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));cursor:pointer}
-button.ghost{background:var(--card2);color:var(--mut);font-weight:600}
-.list{margin-top:16px;display:grid;gap:10px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card2);border-radius:12px;padding:12px 14px;border:1px solid transparent}
-.item.best{border-color:var(--ok)}
-.item small{color:var(--mut);display:block}
-.pm{font-weight:800;font-size:1.1rem;white-space:nowrap}
-.badge{display:inline-block;background:var(--ok);color:#06281a;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px}
-.x{background:none;color:var(--mut);padding:4px 8px;font-size:1.1rem}
-.res{margin-top:14px;padding:14px;border-radius:12px;background:var(--card2);display:none}
-.res b{color:var(--ok)}
-.soon{border-style:dashed}
-.empty{color:var(--mut);text-align:center;padding:10px}
-footer{max-width:760px;margin:0 auto;padding:10px 20px 40px;color:var(--mut);font-size:.8rem;text-align:center}
-@media(max-width:480px){form,.row{grid-template-columns:1fr}}
+:root{--bg:#0f0d14;--card:#1a1722;--txt:#f4f1fa;--mut:#a69fb8;--acc:#c9a4ff;--acc2:#ff8fb8}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+header{padding:48px 20px 24px;text-align:center;background:linear-gradient(160deg,#2a1f45,#0f0d14)}
+h1{margin:0;font-size:2.4rem;letter-spacing:.08em;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--mut);max-width:520px;margin:12px auto 0}
+main{max-width:760px;margin:0 auto;padding:20px}
+section{background:var(--card);border-radius:18px;padding:22px;margin:20px 0}
+h2{margin-top:0;font-size:1.3rem}
+form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}
+input{padding:12px;border-radius:10px;border:1px solid #3a3450;background:#0f0d14;color:var(--txt);font-size:1rem;min-width:0}
+button{padding:12px 16px;border:0;border-radius:10px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#1a1020;font-weight:700;cursor:pointer;font-size:1rem}
+button.ghost{background:#2b2640;color:var(--txt);font-weight:500;padding:6px 10px}
+ul{list-style:none;padding:0;margin:16px 0 0}
+li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#231f2e;margin-bottom:8px}
+li:first-child{outline:2px solid var(--acc)}
+.nom{font-weight:600}.det{color:var(--mut);font-size:.9rem}
+.ml{font-weight:700;color:var(--acc);white-space:nowrap}
+.res{margin-top:14px;padding:14px;border-radius:12px;background:#231f2e}
+.badge{display:inline-block;font-size:.75rem;padding:3px 8px;border-radius:99px;background:#2b2640;color:var(--acc2)}
+footer{max-width:760px;margin:0 auto;padding:20px 20px 50px;color:var(--mut);font-size:.85rem}
+@media(max-width:560px){form{grid-template-columns:1fr 1fr}form input:first-child{grid-column:1/3}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">Velocy</div>
-<p>Compare les parfums au millilitre. Trouve le meilleur prix, sans te faire avoir par la taille du flacon.</p>
+<h1>VELOCY</h1>
+<p>Compare les parfums au prix du millilitre. Échantillon, miniature ou grand flacon : vois ce qui vaut vraiment le coup.</p>
 </header>
 <main>
-
-<section id="comparateur">
-<h2>Comparateur de prix au millilitre</h2>
-<p class="sub">Ajoute un parfum, le site où tu l'as vu, son prix et son volume. Le moins cher au ml passe en premier. Les données restent sur ton appareil.</p>
+<section>
+<h2>Comparateur au millilitre</h2>
+<p class="det">Ajoute un parfum, son prix et son volume. Le moins cher au millilitre passe en premier. Tes données restent sur ton appareil.</p>
 <form id="f">
-<input id="nom" class="full" placeholder="Nom du parfum (ex : Nom du parfum, marque)" required>
-<input id="site" class="full" placeholder="Site ou magasin (facultatif)">
-<input id="prix" type="number" step="0.01" min="0.01" placeholder="Prix en euros" required>
-<input id="vol" type="number" step="0.1" min="0.1" placeholder="Volume en ml" required>
-<button class="full" type="submit">Ajouter à la comparaison</button>
+<input id="n" placeholder="Nom du parfum" required>
+<input id="p" type="number" step="0.01" min="0.01" placeholder="Prix en €" required>
+<input id="v" type="number" step="0.1" min="0.1" placeholder="Volume en ml" required>
+<button>Ajouter</button>
 </form>
-<div class="list" id="liste"></div>
-<p style="margin-top:12px"><button class="ghost" id="vider" type="button">Tout effacer</button></p>
+<ul id="liste"></ul>
 </section>
-
-<section id="echantillon">
+<section>
 <h2>Échantillon ou grand flacon ?</h2>
-<p class="sub">Un échantillon coûte souvent plus cher au ml, mais évite de se tromper. Compare.</p>
-<div class="row">
-<input id="ep" type="number" step="0.01" min="0" placeholder="Prix échantillon (€)">
-<input id="ev" type="number" step="0.1" min="0" placeholder="Volume échantillon (ml)">
-<input id="gp" type="number" step="0.01" min="0" placeholder="Prix grand flacon (€)">
-<input id="gv" type="number" step="0.1" min="0" placeholder="Volume grand flacon (ml)">
-</div>
-<div class="res" id="res"></div>
+<form id="g" style="grid-template-columns:1fr 1fr 1fr 1fr auto">
+<input id="p1" type="number" step="0.01" min="0.01" placeholder="Prix échantillon €">
+<input id="v1" type="number" step="0.1" min="0.1" placeholder="ml échantillon">
+<input id="p2" type="number" step="0.01" min="0.01" placeholder="Prix flacon €">
+<input id="v2" type="number" step="0.1" min="0.1" placeholder="ml flacon">
+<button>Comparer</button>
+</form>
+<div id="res" class="res" hidden></div>
 </section>
-
-<section class="soon" id="equivalents">
-<h2>Équivalents abordables</h2>
-<p class="sub">Bientôt : des parfums accessibles qui ressemblent aux grands classiques, avec leur prix au ml. Rubrique en cours de préparation.</p>
+<section>
+<h2>Équivalents abordables <span class="badge">bientôt</span></h2>
+<p class="det">Une sélection de parfums accessibles qui ressemblent à des parfums de luxe. Cette rubrique sera remplie avec des vraies sources et des vrais prix, pas avant.</p>
 </section>
-
 </main>
 <footer>
-<p>Velocy peut contenir des liens d'affiliation : si tu achètes via un lien, le site peut toucher une commission, sans frais pour toi. Les prix sont ceux que tu saisis toi-même, vérifie-les toujours sur le site marchand.</p>
+<p>Velocy peut toucher une commission si tu achètes via certains liens, sans coût en plus pour toi. Les prix affichés sont ceux que tu saisis toi-même.</p>
 </footer>
 <script>
-const K='velocy-parfums';
-let data=[];
-try{data=JSON.parse(localStorage.getItem(K))||[]}catch(e){data=[]}
-const $=id=>document.getElementById(id);
-const eur=n=>n.toFixed(2).replace('.',',')+' €';
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function save(){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){}}
+let items=[];
+try{items=JSON.parse(localStorage.getItem('velocy')||'[]')}catch(e){}
+const L=document.getElementById('liste');
+function fmt(x){return x.toFixed(2).replace('.',',')}
 function draw(){
-  const l=$('liste');
-  if(!data.length){l.innerHTML='<div class="empty">Aucun parfum pour le moment. Ajoute-en un ci-dessus.</div>';return}
-  const s=data.map((d,i)=>({...d,i,pm:d.prix/d.vol})).sort((a,b)=>a.pm-b.pm);
-  l.innerHTML=s.map((d,k)=>`<div class="item ${k==0&&s.length>1?'best':''}"><div><b>${esc(d.nom)}</b>${k==0&&s.length>1?'<span class="badge">Le moins cher</span>':''}<small>${esc(d.site||'Site non précisé')} · ${eur(d.prix)} pour ${d.vol} ml</small></div><div style="display:flex;align-items:center"><span class="pm">${eur(d.pm)}/ml</span><button class="x" data-i="${d.i}" aria-label="Supprimer">×</button></div></div>`).join('');
+ items.sort((a,b)=>a.p/a.v-b.p/b.v);
+ L.innerHTML='';
+ items.forEach((it,i)=>{
+  const li=document.createElement('li');
+  const d=document.createElement('div');
+  const a=document.createElement('div');a.className='nom';a.textContent=it.n;
+  const b=document.createElement('div');b.className='det';b.textContent=fmt(it.p)+' € pour '+it.v+' ml';
+  d.append(a,b);
+  const r=document.createElement('div');r.style.display='flex';r.style.gap='8px';r.style.alignItems='center';
+  const m=document.createElement('span');m.className='ml';m.textContent=fmt(it.p/it.v)+' €/ml';
+  const x=document.createElement('button');x.className='ghost';x.textContent='×';
+  x.onclick=()=>{items.splice(i,1);save()};
+  r.append(m,x);li.append(d,r);L.append(li);
+ });
 }
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const prix=parseFloat($('prix').value),vol=parseFloat($('vol').value);
-  if(!(prix>0&&vol>0))return;
-  data.push({nom:$('nom').value.trim(),site:$('site').value.trim(),prix,vol});
-  save();draw();e.target.reset();
-});
-$('liste').addEventListener('click',e=>{
-  const i=e.target.dataset.i;
-  if(i===undefined)return;
-  data.splice(+i,1);save();draw();
-});
-$('vider').addEventListener('click',()=>{if(data.length&&confirm('Tout effacer ?')){data=[];save();draw()}});
-function calc(){
-  const ep=+$('ep').value,ev=+$('ev').value,gp=+$('gp').value,gv=+$('gv').value,r=$('res');
-  if(!(ep>0&&ev>0&&gp>0&&gv>0)){r.style.display='none';return}
-  const a=ep/ev,b=gp/gv,diff=Math.abs(a-b),moins=a<b?'l\'échantillon':'le grand flacon';
-  r.style.display='block';
-  r.innerHTML=`Échantillon : <b>${eur(a)}/ml</b><br>Grand flacon : <b>${eur(b)}/ml</b><br>Le moins cher au ml : <b>${moins}</b> (${eur(diff)} de moins par ml).`+(a>b?'<br>Tu paies le droit de tester. Si tu hésites, l\'échantillon évite une mauvaise surprise.':'');
-}
-['ep','ev','gp','gv'].forEach(id=>$(id).addEventListener('input',calc));
+function save(){localStorage.setItem('velocy',JSON.stringify(items));draw()}
+document.getElementById('f').onsubmit=e=>{
+ e.preventDefault();
+ items.push({n:n.value.trim(),p:parseFloat(p.value),v:parseFloat(v.value)});
+ e.target.reset();save();
+};
+document.getElementById('g').onsubmit=e=>{
+ e.preventDefault();
+ const a=p1.value/v1.value,b=p2.value/v2.value,r=document.getElementById('res');
+ if(!isFinite(a)||!isFinite(b)){return}
+ r.hidden=false;
+ const w=a<b?'L\'échantillon':'Le grand flacon';
+ const diff=Math.abs(a-b)/Math.max(a,b)*100;
+ r.textContent='Échantillon : '+fmt(a)+' €/ml. Flacon : '+fmt(b)+' €/ml. '+(Math.abs(a-b)<1e-9?'Même prix au millilitre.':w+' est moins cher, de '+Math.round(diff)+' %.')+' Un échantillon reste utile pour tester avant d\'acheter.';
+};
 draw();
 </script>
 </body>
